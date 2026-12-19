@@ -1,0 +1,20 @@
+name: Build patched Tauri CLI
+
+on:
+  push:
+    branches:
+      - fix/msi-desktop-shortcut-1909
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows-cli:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install stable Rust
+        uses: dtolnay/rust-toolchain@stable
+      - name: Build Tauri CLI with patched MSI bundler
+        run: cargo build --locked --release -p tauri-cli
